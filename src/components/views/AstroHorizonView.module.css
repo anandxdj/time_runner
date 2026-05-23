@@ -1,0 +1,364 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.header {
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 16px;
+}
+
+.title {
+  font-size: 2rem;
+  color: var(--color-oasis-dark);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--color-oasis-muted);
+  margin-top: 4px;
+}
+
+/* Layout cards */
+.solarCard, .timezoneCard {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.solarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.solarHeader h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-oasis-dark);
+}
+
+.solarPhase {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: color 0.5s ease;
+}
+
+/* Sky Viewport with tactile orbital grabs */
+.skyViewport {
+  height: 240px;
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--border-sand);
+  overflow: hidden;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.18);
+  transition: background-image 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+  touch-action: none; /* Disable panning while dragging sun */
+}
+
+.grabbingSky {
+  cursor: grabbing !important;
+}
+
+/* Starry night overlay */
+.starsMatrix {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, white, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, white, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, white, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 120px 80px, white, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 200px 40px, white, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 280px 120px, white, rgba(0,0,0,0));
+  background-repeat: repeat;
+}
+
+.pathSvg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.arcPath {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1.8;
+}
+
+.duneVector {
+  fill: var(--bg-sand-light);
+  opacity: 0.97;
+  stroke: var(--border-sand);
+  stroke-width: 0.5;
+  transition: fill 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Celestial Object (Sun / Moon) */
+.celestialObject {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  pointer-events: none; /* Let parent capture pointer drags */
+  transition: left 0.1s ease-out, top 0.1s ease-out; /* Smooth physical drift */
+}
+
+.sunGlow {
+  width: 100%;
+  height: 100%;
+  background-color: hsl(42, 100%, 65%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 25px 6px hsl(42, 100%, 65%),
+    0 0 50px 12px hsl(22, 100%, 55%),
+    0 0 80px 20px rgba(255, 180, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sunPulse 3s ease-in-out infinite alternate;
+}
+
+.sunIcon {
+  color: hsl(20, 100%, 40%);
+  width: 24px;
+  height: 24px;
+  animation: spin-slow 28s linear infinite;
+}
+
+.moonGlow {
+  width: 100%;
+  height: 100%;
+  background-color: hsl(190, 20%, 92%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 20px 2px rgba(255, 255, 255, 0.5),
+    0 0 45px 8px rgba(135, 206, 250, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: moonPulse 4s ease-in-out infinite alternate;
+}
+
+.moonIcon {
+  color: hsl(230, 30%, 25%);
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes sunPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 20px 4px hsl(42, 100%, 65%), 0 0 40px 8px hsl(22, 100%, 55%);
+  }
+  100% {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px 10px hsl(42, 100%, 65%), 0 0 65px 18px hsl(22, 100%, 55%);
+  }
+}
+
+@keyframes moonPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 15px 1px rgba(255, 255, 255, 0.4), 0 0 30px 4px rgba(135, 206, 250, 0.15);
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px 4px rgba(255, 255, 255, 0.65), 0 0 50px 10px rgba(135, 206, 250, 0.35);
+  }
+}
+
+/* Horizon label markings */
+.horizonIndicators {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.horizonIndicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: var(--color-oasis-muted);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Slider Controls */
+.sliderControl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sliderLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-oasis-dark);
+}
+
+.activeHour {
+  color: var(--color-clay);
+  font-variant-numeric: tabular-nums;
+}
+
+.hourSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-sand-shaded);
+  height: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.hourSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-clay);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s;
+}
+
+.hourSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background: var(--color-clay-light);
+}
+
+.sliderMarkers {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--color-oasis-muted);
+}
+
+/* Timezone Converter Panel */
+.globeIcon {
+  color: var(--color-clay);
+}
+
+.timezoneHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 10px;
+}
+
+.timezoneHeader h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-oasis-dark);
+}
+
+.timezoneDesc {
+  font-size: 0.85rem;
+  color: var(--color-oasis-muted);
+  line-height: 1.5;
+}
+
+.citiesGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.cityCard {
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cityCard:hover {
+  border-color: var(--color-brass);
+  transform: translateX(4px);
+  background-color: var(--color-oasis-glass-hover);
+}
+
+.cityMainInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cityName {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-oasis-dark);
+}
+
+.cityCountry {
+  font-size: 0.7rem;
+  color: var(--color-oasis-muted);
+  margin-left: 6px;
+}
+
+.cityTime {
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-clay);
+  font-variant-numeric: tabular-nums;
+}
+
+.cityDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cityLandmark {
+  font-size: 0.75rem;
+  color: var(--color-oasis-muted);
+  font-style: italic;
+}
+
+.cityPhaseBadge {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: all 0.5s ease;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .solarCard, .timezoneCard {
+    grid-column: span 12;
+  }
+}

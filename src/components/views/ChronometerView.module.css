@@ -1,0 +1,384 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.header {
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 16px;
+}
+
+.title {
+  font-size: 2rem;
+  color: var(--color-oasis-dark);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--color-oasis-muted);
+  margin-top: 4px;
+}
+
+/* Card Adjustments */
+.sundialCard, .hourglassCard {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sundialHeader, .hourglassHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sundialHeader h3, .hourglassHeader h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-oasis-dark);
+}
+
+.badge {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: var(--color-oasis-glass-hover);
+  color: var(--color-clay);
+  border: 1px solid var(--border-sand);
+}
+
+/* Sundial Clock styling */
+.sundialVisualWrapper {
+  width: 250px;
+  height: 250px;
+  margin: 10px auto;
+}
+
+.sundialSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sundialFace {
+  fill: var(--bg-sand-light);
+  stroke: var(--color-brass-dark);
+  stroke-width: 1.5;
+}
+
+.sundialFaceInner {
+  fill: transparent;
+  stroke: var(--color-brass);
+  stroke-width: 1;
+  stroke-dasharray: 3, 3;
+}
+
+.sundialText {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-oasis-dark);
+}
+
+.sundialTick {
+  stroke: var(--color-oasis-light);
+  stroke-width: 1;
+}
+
+.hourShadow {
+  stroke: rgba(45, 30, 20, 0.28);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.minuteShadow {
+  stroke: rgba(45, 30, 20, 0.22);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.lunarShadow {
+  stroke: rgba(120, 150, 190, 0.18);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+}
+
+.secondNeedle {
+  stroke: var(--color-brass);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.gnomonTriangle {
+  fill: var(--color-brass);
+  stroke: var(--color-brass-dark);
+  stroke-width: 0.5;
+}
+
+.sundialPin {
+  fill: var(--color-clay);
+}
+
+/* Digital Clock Box */
+.digitalClockWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.clockNumbers {
+  font-family: var(--font-sans);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--color-oasis-dark);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+}
+
+.clockDivider {
+  color: var(--color-brass);
+  opacity: 0.8;
+  margin: 0 4px;
+}
+
+.clockMillis {
+  font-size: 1.3rem;
+  color: var(--color-clay);
+  font-weight: 600;
+}
+
+.epochContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-sand-light);
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-sand);
+}
+
+.epochLabel {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--color-oasis-muted);
+}
+
+.epochTime {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-oasis-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stopwatch & Hourglass */
+.stopwatchContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.hourglassVisual {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.hourglassCanvas {
+  width: 100%;
+  max-height: 320px;
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 12px rgba(45, 30, 20, 0.06);
+}
+
+.stopwatchInterface {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeCounter {
+  font-family: var(--font-sans);
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--color-clay);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.controlsRow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 1px solid transparent;
+}
+
+.btnStart {
+  background-color: var(--color-clay);
+  color: var(--bg-sand-light);
+}
+
+.btnStart:hover {
+  background-color: var(--color-clay-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(222, 100, 60, 0.35);
+}
+
+.btnPause {
+  background-color: var(--color-brass-dark);
+  color: var(--bg-sand-light);
+}
+
+.btnPause:hover {
+  background-color: var(--color-brass);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.35);
+}
+
+.btnLap {
+  background-color: var(--color-oasis-glass-hover);
+  color: var(--color-oasis-dark);
+  border-color: var(--border-sand);
+}
+
+.btnLap:hover:not(:disabled) {
+  background-color: var(--color-oasis-glass);
+  transform: translateY(-2px);
+  border-color: var(--color-brass);
+}
+
+.btnLap:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnReset {
+  background-color: var(--bg-sand-shaded);
+  color: var(--color-oasis-muted);
+  border-color: var(--border-sand);
+}
+
+.btnReset:hover {
+  background-color: var(--bg-sand-dark);
+  color: var(--color-oasis-dark);
+  border-color: var(--color-oasis-muted);
+  transform: translateY(-2px);
+}
+
+/* Splits Scroll */
+.lapsListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lapsListContainer h4 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--color-oasis-dark);
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 6px;
+}
+
+.lapsEmptyState {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--color-oasis-muted);
+  text-align: center;
+  padding: 16px;
+}
+
+.lapsScroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.lapRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.lapId {
+  font-family: var(--font-serif);
+  color: var(--color-oasis-muted);
+}
+
+.lapDuration {
+  color: var(--color-clay);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lapTotal {
+  font-weight: 700;
+  color: var(--color-oasis-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .sundialCard, .hourglassCard {
+    grid-column: span 12;
+  }
+}
+
+@media (min-width: 600px) {
+  .stopwatchContent {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  
+  .hourglassVisual {
+    width: 240px;
+  }
+}

@@ -1,0 +1,463 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.header {
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 16px;
+}
+
+.title {
+  font-size: 2rem;
+  color: var(--color-oasis-dark);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--color-oasis-muted);
+  margin-top: 4px;
+}
+
+/* Card Adjustments */
+.timerCard, .synthCard {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Mode tabs for Pomodoro */
+.modeTabs {
+  display: flex;
+  gap: 8px;
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  border-radius: 12px;
+  padding: 4px;
+  width: 100%;
+}
+
+.tabBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-oasis-muted);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tabBtn:hover {
+  color: var(--color-oasis-dark);
+}
+
+.tabBtn.activeTab {
+  background-color: var(--color-oasis-glass-hover);
+  color: var(--color-clay);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Dial progress circle */
+.timerDisplayContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 10px 0;
+}
+
+.dialWrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dialTrack {
+  fill: transparent;
+  stroke: var(--bg-sand-shaded);
+  stroke-width: 3.5;
+}
+
+.dialProgress {
+  fill: transparent;
+  stroke: var(--color-clay);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Rippling Focus Waves */
+.rippleWave {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1.5px solid var(--color-clay);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rippleWave1 {
+  animation: rippleOut 4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.rippleWave2 {
+  animation: rippleOut 4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+  animation-delay: 2s;
+}
+
+.timeValue {
+  font-family: var(--font-sans);
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--color-oasis-dark);
+  font-variant-numeric: tabular-nums;
+  z-index: 10;
+}
+
+/* Controls */
+.controlsRow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 1px solid transparent;
+}
+
+.btnStart {
+  background-color: var(--color-clay);
+  color: var(--bg-sand-light);
+}
+
+.btnStart:hover {
+  background-color: var(--color-clay-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(222, 100, 60, 0.35);
+}
+
+.btnPause {
+  background-color: var(--color-brass-dark);
+  color: var(--bg-sand-light);
+}
+
+.btnPause:hover {
+  background-color: var(--color-brass);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.35);
+}
+
+.btnReset {
+  background-color: var(--bg-sand-shaded);
+  color: var(--color-oasis-muted);
+  border-color: var(--border-sand);
+}
+
+.btnReset:hover {
+  background-color: var(--bg-sand-dark);
+  color: var(--color-oasis-dark);
+  border-color: var(--color-oasis-muted);
+  transform: translateY(-2px);
+}
+
+/* Synthesizer Panel */
+.synthHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 10px;
+}
+
+.synthHeader h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-oasis-dark);
+}
+
+.subtext {
+  font-size: 0.75rem;
+  color: var(--color-clay);
+  font-weight: 500;
+}
+
+.synthDesc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-oasis-muted);
+}
+
+.synthWidget {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.widgetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widgetTitle {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-oasis-dark);
+}
+
+.audioToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  color: var(--color-oasis-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.audioToggle:hover {
+  border-color: var(--color-brass);
+  color: var(--color-oasis-dark);
+}
+
+.audioActive {
+  background-color: var(--color-brass-glow);
+  border-color: var(--color-brass);
+  color: var(--color-brass-dark);
+  box-shadow: 0 0 10px rgba(184, 134, 11, 0.15);
+}
+
+/* Slider Controls */
+.sliderContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.volumeIcon {
+  color: var(--color-oasis-muted);
+  display: flex;
+  align-items: center;
+}
+
+.volumeSlider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-sand-shaded);
+  height: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-clay);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s;
+}
+
+.volumeSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background: var(--color-clay-light);
+}
+
+/* Singing bowls section */
+.bowlsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bowlsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.bowlBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border-radius: 12px;
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  color: var(--color-oasis-muted);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.bowlIcon {
+  color: var(--color-brass);
+}
+
+.bowlLabel {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.bowlBtn:hover {
+  border-color: var(--color-brass);
+  background-color: var(--color-oasis-glass-hover);
+  color: var(--color-oasis-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft), 0 0 12px rgba(184, 134, 11, 0.2);
+}
+
+/* Compliancy warnings */
+.infoAlert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background-color: var(--color-oasis-glass);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.75rem;
+  color: var(--color-oasis-muted);
+  line-height: 1.4;
+}
+
+.alertIcon {
+  color: var(--color-brass);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.particleBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0.85;
+}
+
+.timerCardActive {
+  animation: pulseGlowClay 5s ease-in-out infinite;
+}
+
+/* Concentric glowing focus ring progress styling */
+.dialProgress {
+  fill: transparent;
+  stroke: var(--color-clay);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: drop-shadow(0 0 4px var(--color-clay));
+}
+
+.rippleWave {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1.5px solid var(--color-clay-light);
+  box-shadow: 0 0 12px var(--color-clay);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes rippleOut {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlowClay {
+  0%, 100% {
+    border-color: var(--border-sand);
+    box-shadow: var(--shadow-soft), 0 0 15px rgba(222, 100, 60, 0.04);
+  }
+  50% {
+    border-color: var(--color-clay);
+    box-shadow: var(--shadow-medium), 0 0 25px rgba(222, 100, 60, 0.28);
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .timerCard, .synthCard {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 500px) {
+  .bowlsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.meditatingActive {
+  opacity: 0.28 !important;
+  transform: scale(1.05) translate(-5px, -5px) !important;
+  filter: drop-shadow(0 0 12px var(--color-brass-light));
+}
+
+@media (prefers-color-scheme: dark) {
+  .meditatingActive {
+    opacity: 0.52 !important;
+  }
+}
+

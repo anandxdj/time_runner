@@ -1,0 +1,688 @@
+/* Aeon: Sands of Time - Core Styling System */
+
+:root {
+  /* Layout */
+  --sidebar-width: 280px;
+  
+  /* Typography */
+  --font-display: var(--font-cinzel), 'Cinzel', Georgia, serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  
+  /* Default/Fallback Theme (Warm Alabaster Ivory & Gold) */
+  --bg-sand-light: hsl(35, 33%, 97%);
+  --bg-sand-shaded: hsl(35, 25%, 93%);
+  --bg-sand-dark: hsl(35, 18%, 85%);
+  
+  --color-clay: hsl(18, 76%, 54%);
+  --color-clay-light: hsl(18, 85%, 64%);
+  --color-clay-dark: hsl(18, 60%, 42%);
+  
+  --color-brass: hsl(38, 75%, 52%);
+  --color-brass-light: hsl(38, 85%, 62%);
+  --color-brass-dark: hsl(38, 65%, 34%);
+  --color-brass-glow: hsla(38, 75%, 52%, 0.35);
+  
+  --color-oasis-dark: hsl(24, 25%, 15%);
+  --color-oasis-muted: hsl(24, 12%, 44%);
+  --color-oasis-light: hsl(34, 30%, 82%);
+  
+  /* Glassmorphism & Borders */
+  --color-oasis-glass: rgba(255, 252, 248, 0.45);
+  --color-oasis-glass-hover: rgba(255, 252, 248, 0.7);
+  --border-sand: rgba(45, 30, 20, 0.07);
+  --border-sand-glow: rgba(218, 165, 32, 0.25);
+  
+  /* Shadows */
+  --shadow-soft: 0 8px 30px -4px rgba(45, 30, 20, 0.04);
+  --shadow-medium: 0 16px 40px -6px rgba(45, 30, 20, 0.08);
+  --shadow-heavy: 0 24px 50px -10px rgba(45, 30, 20, 0.12);
+  --shadow-brass: 0 0 20px var(--color-brass-glow);
+
+  /* Default Canvas Trails */
+  --canvas-trail-bg: rgba(255, 252, 248, 0.15);
+
+  /* Default/Fallback Epoch Colors (Warm Luxury Gold theme values) */
+  --color-epoch-0: hsl(38, 75%, 52%);
+  --color-epoch-1: hsl(18, 76%, 54%);
+  --color-epoch-2: hsl(36, 65%, 48%);
+  --color-epoch-3: hsl(18, 50%, 38%);
+  --color-epoch-4: hsl(30, 20%, 30%);
+  
+  --color-epoch-bg-0: rgba(218, 165, 32, 0.06);
+  --color-epoch-bg-1: rgba(222, 100, 60, 0.06);
+  --color-epoch-bg-2: rgba(184, 134, 11, 0.06);
+  --color-epoch-bg-3: rgba(145, 100, 45, 0.06);
+  --color-epoch-bg-4: rgba(80, 60, 50, 0.06);
+}
+
+/* ========================================== */
+/* INDIVIDUAL LIGHT THEME CLASS DEFINITIONS   */
+/* ========================================== */
+
+/* Theme 1: Chronometer (Warm Alabaster Ivory & Gold) */
+.theme-chronometer {
+  --bg-sand-light: hsl(35, 33%, 97%);
+  --bg-sand-shaded: hsl(35, 25%, 93%);
+  --bg-sand-dark: hsl(35, 18%, 85%);
+  --color-clay: hsl(18, 76%, 54%);
+  --color-clay-light: hsl(18, 85%, 64%);
+  --color-clay-dark: hsl(18, 60%, 42%);
+  --color-brass: hsl(38, 75%, 52%);
+  --color-brass-light: hsl(38, 85%, 62%);
+  --color-brass-dark: hsl(38, 65%, 34%);
+  --color-brass-glow: hsla(38, 75%, 52%, 0.35);
+  --color-oasis-dark: hsl(24, 25%, 15%);
+  --color-oasis-muted: hsl(24, 12%, 44%);
+  --color-oasis-light: hsl(34, 30%, 82%);
+  --color-oasis-glass: rgba(255, 252, 248, 0.45);
+  --color-oasis-glass-hover: rgba(255, 252, 248, 0.7);
+  --border-sand: rgba(45, 30, 20, 0.07);
+  --border-sand-glow: rgba(218, 165, 32, 0.25);
+  --shadow-soft: 0 8px 30px -4px rgba(45, 30, 20, 0.04);
+  --shadow-medium: 0 16px 40px -6px rgba(45, 30, 20, 0.08);
+  --shadow-heavy: 0 24px 50px -10px rgba(45, 30, 20, 0.12);
+  --shadow-brass: 0 0 20px var(--color-brass-glow);
+  --canvas-trail-bg: rgba(255, 252, 248, 0.15);
+
+  --color-epoch-0: hsl(38, 75%, 52%);
+  --color-epoch-1: hsl(18, 76%, 54%);
+  --color-epoch-2: hsl(36, 65%, 48%);
+  --color-epoch-3: hsl(18, 50%, 38%);
+  --color-epoch-4: hsl(30, 20%, 30%);
+  --color-epoch-bg-0: rgba(218, 165, 32, 0.06);
+  --color-epoch-bg-1: rgba(222, 100, 60, 0.06);
+  --color-epoch-bg-2: rgba(184, 134, 11, 0.06);
+  --color-epoch-bg-3: rgba(145, 100, 45, 0.06);
+  --color-epoch-bg-4: rgba(80, 60, 50, 0.06);
+}
+
+/* Theme 2: Temporal Oasis (Serene Green Sage & Moss) */
+.theme-focus {
+  --bg-sand-light: hsl(100, 25%, 94%);
+  --bg-sand-shaded: hsl(100, 20%, 88%);
+  --bg-sand-dark: hsl(100, 15%, 80%);
+  --color-clay: hsl(145, 45%, 38%);
+  --color-clay-light: hsl(145, 50%, 50%);
+  --color-clay-dark: hsl(145, 50%, 28%);
+  --color-brass: hsl(162, 50%, 36%);
+  --color-brass-light: hsl(162, 55%, 52%);
+  --color-brass-dark: hsl(162, 55%, 24%);
+  --color-brass-glow: hsla(162, 50%, 50%, 0.35);
+  --color-oasis-dark: hsl(145, 40%, 12%);
+  --color-oasis-muted: hsl(145, 15%, 42%);
+  --color-oasis-light: hsl(100, 20%, 75%);
+  --color-oasis-glass: rgba(215, 230, 220, 0.3);
+  --color-oasis-glass-hover: rgba(215, 230, 220, 0.5);
+  --border-sand: rgba(25, 45, 30, 0.12);
+  --border-sand-glow: rgba(52, 211, 153, 0.25);
+  --shadow-soft: 0 4px 20px -2px rgba(25, 45, 30, 0.08);
+  --shadow-medium: 0 12px 30px -4px rgba(25, 45, 30, 0.12);
+  --shadow-heavy: 0 20px 40px -8px rgba(25, 45, 30, 0.18);
+  --shadow-brass: 0 0 20px var(--color-brass-glow);
+  --canvas-trail-bg: rgba(235, 243, 237, 0.15);
+
+  --color-epoch-0: hsl(100, 40%, 50%);
+  --color-epoch-1: hsl(145, 45%, 42%);
+  --color-epoch-2: hsl(162, 50%, 36%);
+  --color-epoch-3: hsl(145, 40%, 25%);
+  --color-epoch-4: hsl(120, 15%, 28%);
+  --color-epoch-bg-0: rgba(100, 180, 100, 0.08);
+  --color-epoch-bg-1: rgba(52, 211, 153, 0.08);
+  --color-epoch-bg-2: rgba(16, 185, 129, 0.08);
+  --color-epoch-bg-3: rgba(6, 95, 70, 0.08);
+  --color-epoch-bg-4: rgba(20, 50, 30, 0.08);
+}
+
+/* Theme 3: Sands of Life (Rose, Crimson & Burgundy) */
+.theme-life {
+  --bg-sand-light: hsl(5, 25%, 95%);
+  --bg-sand-shaded: hsl(5, 18%, 89%);
+  --bg-sand-dark: hsl(5, 15%, 81%);
+  --color-clay: hsl(355, 55%, 52%);
+  --color-clay-light: hsl(355, 65%, 62%);
+  --color-clay-dark: hsl(355, 50%, 42%);
+  --color-brass: hsl(18, 55%, 48%);
+  --color-brass-light: hsl(18, 70%, 60%);
+  --color-brass-dark: hsl(18, 60%, 34%);
+  --color-brass-glow: hsla(18, 70%, 60%, 0.4);
+  --color-oasis-dark: hsl(355, 45%, 14%);
+  --color-oasis-muted: hsl(355, 18%, 45%);
+  --color-oasis-light: hsl(5, 20%, 76%);
+  --color-oasis-glass: rgba(240, 215, 215, 0.28);
+  --color-oasis-glass-hover: rgba(240, 215, 215, 0.48);
+  --border-sand: rgba(50, 25, 25, 0.12);
+  --border-sand-glow: rgba(239, 68, 68, 0.25);
+  --shadow-soft: 0 4px 20px -2px rgba(50, 25, 25, 0.08);
+  --shadow-medium: 0 12px 30px -4px rgba(50, 25, 25, 0.12);
+  --shadow-heavy: 0 20px 40px -8px rgba(50, 25, 25, 0.18);
+  --shadow-brass: 0 0 20px var(--color-brass-glow);
+  --canvas-trail-bg: rgba(246, 237, 237, 0.15);
+
+  --color-epoch-0: hsl(350, 50%, 65%);
+  --color-epoch-1: hsl(355, 55%, 52%);
+  --color-epoch-2: hsl(18, 55%, 48%);
+  --color-epoch-3: hsl(355, 50%, 35%);
+  --color-epoch-4: hsl(340, 30%, 25%);
+  --color-epoch-bg-0: rgba(244, 143, 177, 0.08);
+  --color-epoch-bg-1: rgba(239, 68, 68, 0.08);
+  --color-epoch-bg-2: rgba(249, 115, 22, 0.08);
+  --color-epoch-bg-3: rgba(127, 29, 29, 0.08);
+  --color-epoch-bg-4: rgba(60, 10, 20, 0.08);
+}
+
+/* Theme 4: Astro-Horizon (Midnight Sapphire & Nebula) */
+.theme-astro {
+  --bg-sand-light: hsl(220, 30%, 94%);
+  --bg-sand-shaded: hsl(220, 20%, 88%);
+  --bg-sand-dark: hsl(220, 15%, 80%);
+  --color-clay: hsl(250, 50%, 55%);
+  --color-clay-light: hsl(250, 60%, 65%);
+  --color-clay-dark: hsl(250, 45%, 42%);
+  --color-brass: hsl(210, 55%, 46%);
+  --color-brass-light: hsl(210, 70%, 60%);
+  --color-brass-dark: hsl(210, 60%, 32%);
+  --color-brass-glow: hsla(210, 70%, 60%, 0.4);
+  --color-oasis-dark: hsl(225, 45%, 14%);
+  --color-oasis-muted: hsl(225, 20%, 45%);
+  --color-oasis-light: hsl(220, 25%, 75%);
+  --color-oasis-glass: rgba(210, 220, 240, 0.25);
+  --color-oasis-glass-hover: rgba(210, 220, 240, 0.45);
+  --border-sand: rgba(25, 30, 45, 0.12);
+  --border-sand-glow: rgba(96, 165, 250, 0.25);
+  --shadow-soft: 0 4px 20px -2px rgba(25, 30, 45, 0.08);
+  --shadow-medium: 0 12px 30px -4px rgba(25, 30, 45, 0.12);
+  --shadow-heavy: 0 20px 40px -8px rgba(25, 30, 45, 0.18);
+  --shadow-brass: 0 0 20px var(--color-brass-glow);
+  --canvas-trail-bg: rgba(235, 239, 245, 0.15);
+
+  --color-epoch-0: hsl(190, 60%, 50%);
+  --color-epoch-1: hsl(210, 55%, 46%);
+  --color-epoch-2: hsl(250, 50%, 55%);
+  --color-epoch-3: hsl(265, 45%, 42%);
+  --color-epoch-4: hsl(230, 30%, 25%);
+  --color-epoch-bg-0: rgba(34, 211, 238, 0.08);
+  --color-epoch-bg-1: rgba(59, 130, 246, 0.08);
+  --color-epoch-bg-2: rgba(139, 92, 246, 0.08);
+  --color-epoch-bg-3: rgba(109, 40, 217, 0.08);
+  --color-epoch-bg-4: rgba(15, 23, 42, 0.08);
+}
+
+/* Theme 5: Chrono-Warp (Cyber Gold & Amethyst Violet) */
+.theme-warp {
+  --bg-sand-light: hsl(280, 20%, 94%);
+  --bg-sand-shaded: hsl(280, 15%, 88%);
+  --bg-sand-dark: hsl(280, 12%, 80%);
+  --color-clay: hsl(285, 55%, 50%);
+  --color-clay-light: hsl(285, 65%, 60%);
+  --color-clay-dark: hsl(285, 45%, 38%);
+  --color-brass: hsl(38, 75%, 48%);
+  --color-brass-light: hsl(38, 85%, 58%);
+  --color-brass-dark: hsl(38, 65%, 34%);
+  --color-brass-glow: hsla(38, 85%, 58%, 0.4);
+  --color-oasis-dark: hsl(280, 40%, 14%);
+  --color-oasis-muted: hsl(280, 15%, 45%);
+  --color-oasis-light: hsl(280, 15%, 75%);
+  --color-oasis-glass: rgba(225, 210, 235, 0.28);
+  --color-oasis-glass-hover: rgba(225, 210, 235, 0.48);
+  --border-sand: rgba(40, 25, 45, 0.12);
+  --border-sand-glow: rgba(217, 70, 239, 0.25);
+  --shadow-soft: 0 4px 20px -2px rgba(40, 25, 45, 0.08);
+  --shadow-medium: 0 12px 30px -4px rgba(40, 25, 45, 0.12);
+  --shadow-heavy: 0 20px 40px -8px rgba(40, 25, 45, 0.18);
+  --shadow-brass: 0 0 20px var(--color-brass-glow);
+  --canvas-trail-bg: rgba(242, 235, 245, 0.15);
+
+  --color-epoch-0: hsl(290, 65%, 55%);
+  --color-epoch-1: hsl(275, 75%, 50%);
+  --color-epoch-2: hsl(38, 85%, 48%);
+  --color-epoch-3: hsl(18, 90%, 50%);
+  --color-epoch-4: hsl(260, 40%, 30%);
+  --color-epoch-bg-0: rgba(236, 72, 153, 0.08);
+  --color-epoch-bg-1: rgba(168, 85, 247, 0.08);
+  --color-epoch-bg-2: rgba(245, 158, 11, 0.08);
+  --color-epoch-bg-3: rgba(249, 115, 22, 0.08);
+  --color-epoch-bg-4: rgba(30, 10, 50, 0.08);
+}
+
+/* ========================================== */
+/* DARK MODE OVERRIDES FOR EACH THEME CLASS    */
+/* ========================================== */
+@media (prefers-color-scheme: dark) {
+  /* Theme 1: Chronometer Dark Mode */
+  .theme-chronometer {
+    --bg-sand-light: hsl(222, 28%, 9%);
+    --bg-sand-shaded: hsl(222, 22%, 13%);
+    --bg-sand-dark: hsl(222, 32%, 7%);
+    --color-clay: hsl(18, 85%, 64%);
+    --color-clay-light: hsl(18, 92%, 72%);
+    --color-clay-dark: hsl(18, 65%, 48%);
+    --color-brass: hsl(43, 85%, 60%);
+    --color-brass-light: hsl(43, 95%, 70%);
+    --color-brass-dark: hsl(43, 75%, 42%);
+    --color-brass-glow: hsla(43, 85%, 60%, 0.35);
+    --color-oasis-dark: hsl(210, 25%, 98%);
+    --color-oasis-muted: hsl(215, 16%, 74%);
+    --color-oasis-light: hsl(220, 15%, 28%);
+    --color-oasis-glass: rgba(13, 20, 35, 0.55);
+    --color-oasis-glass-hover: rgba(18, 28, 48, 0.75);
+    --border-sand: rgba(240, 245, 255, 0.08);
+    --border-sand-glow: rgba(218, 165, 32, 0.35);
+    --shadow-soft: 0 8px 30px -4px rgba(0, 0, 0, 0.5);
+    --shadow-medium: 0 16px 40px -6px rgba(0, 0, 0, 0.7);
+    --shadow-heavy: 0 24px 50px -10px rgba(0, 0, 0, 0.8);
+    --canvas-trail-bg: rgba(13, 20, 35, 0.15);
+
+    --color-epoch-0: hsl(43, 85%, 60%);
+    --color-epoch-1: hsl(18, 85%, 64%);
+    --color-epoch-2: hsl(36, 75%, 54%);
+    --color-epoch-3: hsl(18, 60%, 44%);
+    --color-epoch-4: hsl(220, 20%, 35%);
+    --color-epoch-bg-0: rgba(218, 165, 32, 0.12);
+    --color-epoch-bg-1: rgba(222, 100, 60, 0.12);
+    --color-epoch-bg-2: rgba(184, 134, 11, 0.12);
+    --color-epoch-bg-3: rgba(145, 100, 45, 0.12);
+    --color-epoch-bg-4: rgba(80, 60, 50, 0.12);
+  }
+
+  /* Theme 2: Focus Dark Mode */
+  .theme-focus {
+    --bg-sand-light: hsl(140, 30%, 6%);
+    --bg-sand-shaded: hsl(140, 25%, 9%);
+    --bg-sand-dark: hsl(140, 35%, 4%);
+    --color-clay: hsl(145, 50%, 52%);
+    --color-clay-light: hsl(145, 60%, 62%);
+    --color-clay-dark: hsl(145, 50%, 38%);
+    --color-brass: hsl(162, 55%, 48%);
+    --color-brass-light: hsl(162, 65%, 58%);
+    --color-brass-dark: hsl(162, 50%, 30%);
+    --color-brass-glow: hsla(162, 65%, 58%, 0.3);
+    --color-oasis-dark: hsl(120, 20%, 95%);
+    --color-oasis-muted: hsl(120, 10%, 70%);
+    --color-oasis-light: hsl(140, 15%, 30%);
+    --color-oasis-glass: rgba(5, 15, 8, 0.55);
+    --color-oasis-glass-hover: rgba(5, 15, 8, 0.75);
+    --border-sand: rgba(200, 230, 210, 0.08);
+    --border-sand-glow: rgba(16, 185, 129, 0.35);
+    --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --shadow-medium: 0 12px 30px -4px rgba(0, 0, 0, 0.6);
+    --shadow-heavy: 0 20px 40px -8px rgba(0, 0, 0, 0.8);
+    --canvas-trail-bg: rgba(6, 15, 10, 0.15);
+
+    --color-epoch-0: hsl(100, 45%, 55%);
+    --color-epoch-1: hsl(145, 50%, 50%);
+    --color-epoch-2: hsl(162, 55%, 44%);
+    --color-epoch-3: hsl(145, 45%, 32%);
+    --color-epoch-4: hsl(120, 20%, 32%);
+    --color-epoch-bg-0: rgba(100, 180, 100, 0.15);
+    --color-epoch-bg-1: rgba(52, 211, 153, 0.15);
+    --color-epoch-bg-2: rgba(16, 185, 129, 0.15);
+    --color-epoch-bg-3: rgba(6, 95, 70, 0.15);
+    --color-epoch-bg-4: rgba(20, 50, 30, 0.15);
+  }
+
+  /* Theme 3: Life Dark Mode */
+  .theme-life {
+    --bg-sand-light: hsl(355, 25%, 7%);
+    --bg-sand-shaded: hsl(355, 20%, 11%);
+    --bg-sand-dark: hsl(355, 25%, 5%);
+    --color-clay: hsl(355, 65%, 58%);
+    --color-clay-light: hsl(355, 75%, 66%);
+    --color-clay-dark: hsl(355, 50%, 46%);
+    --color-brass: hsl(18, 60%, 54%);
+    --color-brass-light: hsl(18, 75%, 64%);
+    --color-brass-dark: hsl(18, 50%, 38%);
+    --color-brass-glow: hsla(18, 75%, 64%, 0.35);
+    --color-oasis-dark: hsl(5, 25%, 96%);
+    --color-oasis-muted: hsl(5, 12%, 72%);
+    --color-oasis-light: hsl(355, 15%, 32%);
+    --color-oasis-glass: rgba(18, 5, 5, 0.5);
+    --color-oasis-glass-hover: rgba(18, 5, 5, 0.7);
+    --border-sand: rgba(240, 200, 200, 0.08);
+    --border-sand-glow: rgba(248, 113, 113, 0.35);
+    --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --shadow-medium: 0 12px 30px -4px rgba(0, 0, 0, 0.6);
+    --shadow-heavy: 0 20px 40px -8px rgba(0, 0, 0, 0.8);
+    --canvas-trail-bg: rgba(16, 8, 8, 0.15);
+
+    --color-epoch-0: hsl(350, 60%, 70%);
+    --color-epoch-1: hsl(355, 70%, 62%);
+    --color-epoch-2: hsl(18, 65%, 58%);
+    --color-epoch-3: hsl(355, 55%, 42%);
+    --color-epoch-4: hsl(340, 35%, 32%);
+    --color-epoch-bg-0: rgba(244, 143, 177, 0.15);
+    --color-epoch-bg-1: rgba(239, 68, 68, 0.15);
+    --color-epoch-bg-2: rgba(249, 115, 22, 0.15);
+    --color-epoch-bg-3: rgba(127, 29, 29, 0.15);
+    --color-epoch-bg-4: rgba(60, 10, 20, 0.15);
+  }
+
+  /* Theme 4: Astro Dark Mode */
+  .theme-astro {
+    --bg-sand-light: hsl(225, 40%, 6%);
+    --bg-sand-shaded: hsl(225, 30%, 10%);
+    --bg-sand-dark: hsl(225, 35%, 4%);
+    --color-clay: hsl(255, 60%, 62%);
+    --color-clay-light: hsl(255, 70%, 70%);
+    --color-clay-dark: hsl(255, 50%, 50%);
+    --color-brass: hsl(210, 65%, 52%);
+    --color-brass-light: hsl(210, 75%, 64%);
+    --color-brass-dark: hsl(210, 50%, 36%);
+    --color-brass-glow: hsla(210, 75%, 64%, 0.35);
+    --color-oasis-dark: hsl(220, 30%, 96%);
+    --color-oasis-muted: hsl(220, 15%, 72%);
+    --color-oasis-light: hsl(225, 15%, 35%);
+    --color-oasis-glass: rgba(6, 8, 20, 0.55);
+    --color-oasis-glass-hover: rgba(6, 8, 20, 0.75);
+    --border-sand: rgba(200, 215, 240, 0.08);
+    --border-sand-glow: rgba(96, 165, 250, 0.35);
+    --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --shadow-medium: 0 12px 30px -4px rgba(0, 0, 0, 0.6);
+    --shadow-heavy: 0 20px 40px -8px rgba(0, 0, 0, 0.8);
+    --canvas-trail-bg: rgba(6, 8, 18, 0.15);
+
+    --color-epoch-0: hsl(190, 65%, 55%);
+    --color-epoch-1: hsl(210, 65%, 54%);
+    --color-epoch-2: hsl(250, 60%, 62%);
+    --color-epoch-3: hsl(265, 50%, 50%);
+    --color-epoch-4: hsl(230, 35%, 32%);
+    --color-epoch-bg-0: rgba(34, 211, 238, 0.15);
+    --color-epoch-bg-1: rgba(59, 130, 246, 0.15);
+    --color-epoch-bg-2: rgba(139, 92, 246, 0.15);
+    --color-epoch-bg-3: rgba(109, 40, 217, 0.15);
+    --color-epoch-bg-4: rgba(15, 23, 42, 0.15);
+  }
+
+  /* Theme 5: Warp Dark Mode */
+  .theme-warp {
+    --bg-sand-light: hsl(275, 35%, 6%);
+    --bg-sand-shaded: hsl(275, 25%, 9%);
+    --bg-sand-dark: hsl(275, 30%, 4%);
+    --color-clay: hsl(285, 70%, 58%);
+    --color-clay-light: hsl(285, 80%, 66%);
+    --color-clay-dark: hsl(285, 55%, 44%);
+    --color-brass: hsl(40, 85%, 52%);
+    --color-brass-light: hsl(40, 95%, 62%);
+    --color-brass-dark: hsl(40, 70%, 36%);
+    --color-brass-glow: hsla(40, 95%, 62%, 0.35);
+    --color-oasis-dark: hsl(280, 20%, 96%);
+    --color-oasis-muted: hsl(280, 10%, 72%);
+    --color-oasis-light: hsl(275, 12%, 35%);
+    --color-oasis-glass: rgba(14, 5, 22, 0.55);
+    --color-oasis-glass-hover: rgba(14, 5, 22, 0.75);
+    --border-sand: rgba(220, 200, 240, 0.08);
+    --border-sand-glow: rgba(217, 70, 239, 0.35);
+    --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --shadow-medium: 0 12px 30px -4px rgba(0, 0, 0, 0.6);
+    --shadow-heavy: 0 20px 40px -8px rgba(0, 0, 0, 0.8);
+    --canvas-trail-bg: rgba(12, 5, 18, 0.15);
+
+    --color-epoch-0: hsl(290, 75%, 60%);
+    --color-epoch-1: hsl(275, 80%, 55%);
+    --color-epoch-2: hsl(38, 90%, 52%);
+    --color-epoch-3: hsl(18, 95%, 54%);
+    --color-epoch-4: hsl(260, 45%, 35%);
+    --color-epoch-bg-0: rgba(236, 72, 153, 0.15);
+    --color-epoch-bg-1: rgba(168, 85, 247, 0.15);
+    --color-epoch-bg-2: rgba(245, 158, 11, 0.15);
+    --color-epoch-bg-3: rgba(249, 115, 22, 0.15);
+    --color-epoch-bg-4: rgba(30, 10, 50, 0.15);
+  }
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-sand-light);
+  color: var(--color-oasis-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.8s cubic-bezier(0.25, 1, 0.5, 1), color 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-sand-shaded);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brass-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brass);
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+/* Card Parchment Styling */
+.parchment-card {
+  position: relative;
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+              border-color 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+              box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  contain: content;
+  overflow: hidden;
+}
+
+.theme-skeleton-overlay {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 250px;
+  height: 250px;
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.parchment-card:hover .theme-skeleton-overlay {
+  opacity: 0.22;
+  transform: scale(1.08) translate(-4px, -4px);
+}
+
+/* Volumetric 3D Skeleton Animations */
+@keyframes skeleton-float-breathing {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.03);
+  }
+}
+
+@keyframes skeleton-zen-meditate {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.1));
+  }
+  50% {
+    transform: translateY(-12px) scale(1.05);
+    filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.4));
+  }
+}
+
+@keyframes skeleton-street-skate {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-5px) scale(1.03);
+  }
+}
+
+@keyframes skeleton-cosmic-space {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.1));
+  }
+  50% {
+    transform: translate(-5px, -6px) scale(1.04);
+    filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.4));
+  }
+}
+
+.animate-skeleton-float {
+  animation: skeleton-float-breathing 7s ease-in-out infinite;
+}
+
+.animate-skeleton-meditate {
+  animation: skeleton-zen-meditate 8s ease-in-out infinite;
+}
+
+.animate-skeleton-skate {
+  animation: skeleton-street-skate 6s ease-in-out infinite;
+}
+
+.animate-skeleton-space {
+  animation: skeleton-cosmic-space 9s ease-in-out infinite;
+}
+
+/* Enhanced visibility and neon-glow integration in dark mode */
+@media (prefers-color-scheme: dark) {
+  .theme-skeleton-overlay {
+    opacity: 0.20;
+  }
+  .parchment-card:hover .theme-skeleton-overlay {
+    opacity: 0.42;
+  }
+}
+
+
+
+.parchment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+    rgba(184, 134, 11, 0.08),
+    transparent 50%
+  );
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.parchment-card:hover::before {
+  opacity: 1;
+}
+
+.parchment-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brass);
+  box-shadow: var(--shadow-medium), var(--shadow-brass);
+}
+
+
+/* High-Performance Micro-Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+
+@keyframes sand-grains-fall {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(280px) scale(0.6); opacity: 0; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Utility Animations */
+.transition-fluid {
+  transition: all 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Grid Layout Customizations */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.dashboard-grid > * {
+  animation: fadeInUpDune 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dashboard-grid > *:nth-child(1) { animation-delay: 0.05s; }
+.dashboard-grid > *:nth-child(2) { animation-delay: 0.15s; }
+.dashboard-grid > *:nth-child(3) { animation-delay: 0.25s; }
+.dashboard-grid > *:nth-child(4) { animation-delay: 0.35s; }
+.dashboard-grid > *:nth-child(5) { animation-delay: 0.45s; }
+
+@keyframes fadeInUpDune {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+

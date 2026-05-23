@@ -1,0 +1,914 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.header {
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 16px;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+  color: var(--color-oasis-dark);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--color-oasis-muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* Cards layout */
+.configCard, .progressCard {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.configHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.configHeader h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: var(--color-oasis-dark);
+}
+
+.icon {
+  color: var(--color-clay);
+}
+
+.cardText {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-oasis-muted);
+}
+
+/* Date input */
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  border-radius: 12px;
+  padding: 10px 16px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inputGroup:focus-within {
+  border-color: var(--color-brass);
+  box-shadow: 0 0 10px var(--color-brass-glow);
+}
+
+.inputIcon {
+  color: var(--color-brass);
+}
+
+.birthdateInput {
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  color: var(--color-oasis-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+}
+
+.statsSummary {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.statBox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 14px;
+  padding: 12px 10px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.statBox:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brass);
+}
+
+.statLabel {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  color: var(--color-oasis-muted);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.statValue {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-clay);
+  letter-spacing: -0.02em;
+}
+
+/* Progress meters */
+.metersColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.meterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meterLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-oasis-dark);
+}
+
+.percentText {
+  color: var(--color-clay);
+  font-weight: 700;
+}
+
+.progressBarBg {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-sand-shaded);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--border-sand);
+  position: relative;
+}
+
+/* Shimmer overlay for premium feel */
+.progressBarBg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  animation: barShimmer 3s infinite linear;
+}
+
+.progressBarFillYear {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-brass), var(--color-clay));
+  border-radius: 5px;
+  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.progressBarFillDay {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-brass-light), var(--color-clay));
+  border-radius: 5px;
+  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.meterSubtext {
+  font-size: 0.75rem;
+  color: var(--color-oasis-muted);
+  font-style: italic;
+}
+
+/* Epochs Dashboard Card */
+.epochsCard {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.epochsCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 12px;
+}
+
+.dashboardSubtitle {
+  font-size: 0.75rem;
+  color: var(--color-oasis-muted);
+  font-style: italic;
+}
+
+.epochsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.epochCard {
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+.epochCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--epoch-color);
+  opacity: 0.4;
+  transition: opacity 0.3s ease, width 0.3s ease;
+}
+
+.epochCard:hover, .epochHovered {
+  transform: translateY(-4px);
+  border-color: var(--epoch-color);
+  background-color: var(--epoch-bg);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.05), 0 0 15px var(--epoch-bg);
+}
+
+.epochCard:hover::before, .epochHovered::before {
+  opacity: 1;
+  width: 6px;
+}
+
+.epochActive {
+  box-shadow: inset 0 0 0 1px var(--epoch-color);
+}
+
+.epochLived {
+  background-color: rgba(0, 0, 0, 0.01);
+}
+
+.epochMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.epochTag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-oasis-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.epochProgressVal {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--epoch-color);
+}
+
+.epochTitle {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-oasis-dark);
+}
+
+.epochDesc {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-oasis-muted);
+  flex-grow: 1;
+}
+
+.epochBarBg {
+  width: 100%;
+  height: 4px;
+  background-color: var(--bg-sand-shaded);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.epochBarFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.epochWeeksCount {
+  font-size: 0.65rem;
+  color: var(--color-oasis-muted);
+  font-style: italic;
+  text-align: right;
+}
+
+/* Life Grid Card */
+.gridCard {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gridHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-sand);
+  padding-bottom: 12px;
+}
+
+.gridTitleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gridTitleWrapper h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--color-oasis-dark);
+}
+
+.gridIcon {
+  color: var(--color-brass);
+}
+
+.tooltipGlow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-oasis-glass-hover);
+  border: 1.5px solid var(--color-brass);
+  border-radius: 10px;
+  padding: 6px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tooltipLabel {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--color-oasis-dark);
+  letter-spacing: 0.08em;
+}
+
+.tooltipText {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tooltipHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--color-oasis-muted);
+}
+
+/* Life Grid Matrix Layout */
+.gridWrapper {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 0;
+  overflow-x: auto;
+  position: relative;
+}
+
+.gridLabelsY {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-family: var(--font-serif);
+  color: var(--color-oasis-muted);
+  padding-top: 14px; /* Align vertical labels with cells */
+  padding-bottom: 22px; /* Offset to align with horizontal labels */
+  width: 32px;
+  text-align: right;
+  user-select: none;
+  font-weight: 600;
+}
+
+.gridAndLabelX {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 900px; /* Ensure columns maintain size on zoom-out */
+}
+
+/* Canvas Grid Container */
+.canvasGridContainer {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.lifeCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.gridLabelsX {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  user-select: none;
+  font-weight: 700;
+  border-top: 1px dashed var(--border-sand);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.decadeSpacerLabel {
+  width: 18px; /* Spacing width matches decadeSpacer */
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.labelCol {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  font-size: 0.65rem;
+  font-family: var(--font-serif);
+  color: var(--color-oasis-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lastYearLabel {
+  position: absolute;
+  right: 0;
+  transform: translateX(50%);
+  white-space: nowrap;
+}
+
+/* Legend: Current cell visual marker */
+.cellCurrent {
+  box-shadow: 0 0 6px var(--color-clay);
+}
+
+/* Legend Styling */
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--border-sand);
+  padding-top: 18px;
+}
+
+.legendTitle {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-oasis-muted);
+  letter-spacing: 0.1em;
+}
+
+.legendGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--color-oasis-muted);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.legendItemHovered, .legendItem:hover {
+  background-color: var(--color-oasis-glass);
+  border-color: var(--border-sand);
+  transform: translateY(-1px);
+}
+
+.legendBox {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.legendLabelText {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes barShimmer {
+  to {
+    left: 100%;
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+  .epochsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .configCard, .progressCard {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 768px) {
+  .epochsGrid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  
+  .epochsCardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* DOB Popup Modal Premium Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(13, 9, 7, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: modalBackdropFade 0.4s ease-out;
+}
+
+.modalContent {
+  position: relative;
+  background-color: var(--bg-sand-shaded);
+  border: 1px solid var(--border-sand);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 24px;
+  padding: 36px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: var(--shadow-heavy), var(--shadow-brass);
+  animation: modalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modalCloseBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--color-oasis-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.modalCloseBtn:hover {
+  background-color: var(--border-sand);
+  color: var(--color-clay);
+  transform: rotate(90deg);
+}
+
+.modalHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.modalIconWrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-sand-light), var(--bg-sand-shaded));
+  border: 1px solid var(--color-brass-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 15px var(--color-brass-glow);
+  margin-bottom: 8px;
+}
+
+.modalIcon {
+  color: var(--color-clay);
+  width: 28px;
+  height: 28px;
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-oasis-dark);
+}
+
+.modalDesc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-oasis-muted);
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modalInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--bg-sand-light);
+  border: 1.5px solid var(--border-sand);
+  border-radius: 14px;
+  padding: 12px 18px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.modalInputWrapper:focus-within {
+  border-color: var(--color-brass);
+  box-shadow: 0 0 15px var(--color-brass-glow);
+}
+
+.modalInputIcon {
+  color: var(--color-brass);
+}
+
+.modalBirthdateInput {
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  color: var(--color-oasis-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.modalBtnPrimary, .modalBtnSecondary {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modalBtnPrimary {
+  background: linear-gradient(135deg, var(--color-brass), var(--color-clay));
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(222, 100, 60, 0.3);
+}
+
+.modalBtnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(222, 100, 60, 0.4), 0 0 10px var(--color-brass-glow);
+}
+
+.modalBtnPrimary:active {
+  transform: translateY(0);
+}
+
+.modalBtnSecondary {
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  color: var(--color-oasis-muted);
+}
+
+.modalBtnSecondary:hover {
+  background-color: var(--bg-sand-shaded);
+  color: var(--color-oasis-dark);
+  border-color: var(--color-oasis-muted);
+}
+
+/* Animations */
+@keyframes modalBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Date Wizard Styles */
+.wizardProgress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.wizardStepIndicator {
+  width: 32px;
+  height: 4px;
+  background-color: var(--border-sand);
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+.wizardStepActive {
+  background: linear-gradient(90deg, var(--color-brass), var(--color-clay));
+}
+
+.wizardSelectionSummary {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-oasis-muted);
+  background-color: var(--bg-sand-light);
+  border: 1px solid var(--border-sand);
+  padding: 8px 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.wizardSelectionPart {
+  color: var(--color-clay);
+}
+
+.wizardGridScrollable {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--border-sand);
+  border-radius: 14px;
+  background-color: var(--bg-sand-light);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.wizardGridScrollable::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wizardGridScrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wizardGridScrollable::-webkit-scrollbar-thumb {
+  background-color: var(--color-brass-dark);
+  border-radius: 2px;
+}
+
+.wizardItemBtn {
+  background-color: var(--color-oasis-glass);
+  border: 1px solid var(--border-sand);
+  border-radius: 10px;
+  padding: 10px 4px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-oasis-dark);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.wizardItemBtn:hover {
+  border-color: var(--color-brass);
+  background-color: var(--color-oasis-glass-hover);
+  transform: translateY(-1px);
+}
+
+.wizardItemActive {
+  background: linear-gradient(135deg, var(--color-brass), var(--color-clay)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 10px var(--color-brass-glow);
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border-sand);
+  border-radius: 14px;
+  background-color: var(--bg-sand-light);
+}
+
+.monthsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid var(--border-sand);
+  border-radius: 14px;
+  background-color: var(--bg-sand-light);
+}
+
+.wizardNavRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wizardBackBtn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-oasis-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.wizardBackBtn:hover {
+  color: var(--color-clay);
+}
+
